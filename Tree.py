@@ -1,3 +1,4 @@
+from blind_75.tree_depth import TreeDepth
 #Binary Tree Traversals
 
 #Pre Order Traversal
@@ -81,22 +82,38 @@ def search(root, value):
         search(root.left, value)
     return root
 
+
+def getSucc(root):
+    root = root.right
+    while (root != None and root.left != None):
+        
+        root = root.left
+    return root
+
+
+        
 def delete(root, value):
     if (root == None):
         print("Element not found", end = "\n")
         return root  #new trees root node
     if (root.data > value):
         root.left = delete(root.left, value)
-    if (root.data < value):
+    elif (root.data < value):
         root.right = delete(root.right, value)
-    if (root.data == value):
-        print("Element is deleted", end = "\n")
-        return 
+    
+        
+    
     else:
         if (root.left == None):
             return root.right
         if (root.right == None):
             return root.left
+        #for if two child nodes
+        else:
+            succ = getSucc(root)
+            root.data = succ.data
+            root.right = delete(root.right, succ.data)
+
     
     return root
 
@@ -105,8 +122,10 @@ def delete(root, value):
 root = insert(None, 20)
 root = insert(root, 15)
 root = insert(root, 30)
-root = insert(root, 40)
+
 root = insert(root, 12)
 root = insert(root, 18)
 
 inorder(root)
+a = TreeDepth(root)
+print(a)
