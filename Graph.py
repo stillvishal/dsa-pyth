@@ -19,10 +19,35 @@ class Graph:
 
 
 
-g = Graph(5)
+
+    def dfs(self,src):
+        visited = [False] * self.size
+        stack = [src]
+        while stack:
+            v = stack.pop()
+
+            if visited[v] == False:
+                print(v, end = " -> ")
+                visited[v] = True
+            for i in range(self.size):
+                if self.mat[v][i] == 1 and visited[i] == False:
+                    stack.append(i)
+
+
+g = Graph(6)
 g.addEdge(0, 1)
-g.addEdge(0, 4)
-g.addEdge(1, 2)
+g.addEdge(0, 2)
+g.addEdge(2, 3)
+g.addEdge(2, 4)
+g.addEdge(3, 5)
+g.addEdge(4, 5)
 
 
 g.printGraph()
+
+g.dfs(0)
+
+#dfs
+
+
+        
