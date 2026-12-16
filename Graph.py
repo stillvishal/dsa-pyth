@@ -20,18 +20,23 @@ class Graph:
 
 
 
-    def dfs(self,src):
+    def dfs(self, src):
         visited = [False] * self.size
         stack = [src]
+        result = []
+
         while stack:
             v = stack.pop()
-
-            if visited[v] == False:
-                print(v, end = " -> ")
+            if not visited[v]:
+                result.append(str(v))
                 visited[v] = True
-            for i in range(self.size):
-                if self.mat[v][i] == 1 and visited[i] == False:
-                    stack.append(i)
+                for i in range(self.size):
+                    if self.mat[v][i] == 1 and not visited[i]:
+                        stack.append(i)
+
+        print(" -> ".join(result))
+
+    #def bfs(self,src):
 
 
 g = Graph(6)
@@ -47,7 +52,7 @@ g.printGraph()
 
 g.dfs(0)
 
-#dfs
+
 
 
         
