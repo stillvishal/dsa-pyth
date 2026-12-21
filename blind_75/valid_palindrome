@@ -1,0 +1,16 @@
+def isPalindrome(s):
+   
+    lcase = s.lower()
+    normal = "".join(c for c in lcase if c.isalnum())
+    normalR = normal[::-1]
+
+    if normalR == normal:
+        return True
+    else:
+        return False
+
+
+print(isPalindrome("m3!m"))
+
+
+

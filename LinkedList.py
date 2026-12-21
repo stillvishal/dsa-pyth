@@ -15,6 +15,23 @@ class SinglyLinkedList:
         while last.next:
             last = last.next
         last.next = new_node
+    def printLL(self):
+        t1 = self.head
+        while t1 != None:
+            if t1.next is not None:
+                print(t1.data, end = " -> ")
+            else:
+                print(t1.data)
+            t1 = t1.next
+            
+        
+
+
+ll1 = SinglyLinkedList()
+ll1.insertAtEnd(10)
+ll1.insertAtEnd(20)
+ll1.insertAtEnd(30)
+ll1.printLL()
 
 
 
@@ -91,15 +108,6 @@ class DoublyLL:
         if (t.data == value):
             t.prev.next = None
             
-obj = DoublyLL()
-obj.insertAtEnd(10)
-obj.insertAtEnd(20)
-obj.insertAtEnd(30)
-obj.insertAtEnd(40)
-obj.insertAtBeg(5)
-obj.insertAtMid(50, 20)
-obj.printDLL()
-
 
 class NodeCLL:
     def __init__(self, value = None):
